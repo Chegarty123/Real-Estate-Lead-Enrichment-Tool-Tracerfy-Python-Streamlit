@@ -1,0 +1,29 @@
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TRACERFY_API_KEY = os.environ.get("TRACERFY_API_KEY", "")
+TRACERFY_BASE_URL = "https://tracerfy.com/v1/api"
+
+CREDIT_COST_USD = 0.02
+ADVANCED_TRACE_CREDITS_PER_LEAD = 2
+NORMAL_TRACE_CREDITS_PER_LEAD = 1
+DNC_SCRUB_CREDITS_PER_PHONE = 1
+
+TRACE_BATCH_SIZE = 2000
+MAX_TRACE_SUBMISSIONS_PER_5MIN = 10
+
+POLL_INITIAL_WAIT_SECONDS = 15
+POLL_INTERVAL_SECONDS = 20
+POLL_TIMEOUT_SECONDS = 30 * 60
+
+MAX_RETRY_ATTEMPTS = 5
+RETRY_BASE_BACKOFF_SECONDS = 5
+
+
+def masked_key() -> str:
+    if not TRACERFY_API_KEY:
+        return "(not set)"
+    return f"****{TRACERFY_API_KEY[-4:]}"
